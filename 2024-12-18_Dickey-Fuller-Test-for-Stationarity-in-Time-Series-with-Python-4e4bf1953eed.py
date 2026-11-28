@@ -7,10 +7,11 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from data_io import read_csv
 from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 from statsmodels.tsa.stattools import adfuller
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -70,8 +71,6 @@ logger.info(f"p-value after Log: {adf_result_log[1]}")
 result = adfuller(df["weight"])
 logger.info(f"ADF Statistic: {result[0]}, p-value: {result[1]}")
 
-signalplot.apply(font_family="serif")
-
 
 @dataclass
 class Config:
@@ -113,7 +112,7 @@ def main(plot: bool = False):
         ax[0, 1].set_title("Seasonal diff (12)")
         plot_acf(sd.dropna(), ax=ax[1, 0], lags=24)
         plot_pacf(sd.dropna(), ax=ax[1, 1], lags=24, method="ywm")
-        signalplot.save("eia_adf.png")
+        plt.savefig("eia_adf.png")
 
 
 if __name__ == "__main__":
